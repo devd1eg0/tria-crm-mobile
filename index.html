@@ -130,6 +130,7 @@ svg{display:block}
 .btn-wa{margin-top:16px;width:100%;min-height:50px;border-radius:26px;background:linear-gradient(180deg,#25cf6b,#12a94f);
   color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 22px rgba(18,169,79,.35)}
 .btn-wa:active{transform:scale(.985)}
+a.btn-wa,a.wa{text-decoration:none}
 
 /* ---------- inner views ---------- */
 .page-head{background:linear-gradient(160deg,#12306b,var(--navy));color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 22px}
@@ -412,7 +413,11 @@ svg{display:block}
             <button class="chip" data-tone="urgente">Urgência leve</button>
           </div>
           <div class="msg-box" id="msgBox"></div>
-          <button class="btn-wa" id="copyMsgBtn">
+          <a class="btn-wa" id="waMsgBtn" href="#" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6a.6.6 0 0 0 0-.6c-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>
+            Abrir no WhatsApp
+          </a>
+          <button class="btn-ghost" id="copyMsgBtn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             Copiar mensagem
           </button>
@@ -502,14 +507,14 @@ document.querySelectorAll("[data-wolf]").forEach(function(el){ el.innerHTML = wo
 
 /* ---------- data (from the reference screen) ---------- */
 var leads = [
-  {id:1,name:"Ana Carolina",task:"Simulação de financiamento",time:"Hoje, 15h",temp:"quente",score:92,project:"Capibaribe Prime",budget:"R$ 420 mil",origin:"Instagram",next:"Enviar simulação e confirmar visita"},
-  {id:2,name:"Bruno Rodrigues",task:"Visita ao imóvel",time:"Hoje, 16h",temp:"morno",score:64,project:"Jaqueira Prime",budget:"R$ 550 mil",origin:"Indicação",next:"Confirmar visita de hoje"},
-  {id:3,name:"Juliana Souza",task:"Proposta enviada",time:"Hoje, 17h",temp:"frio",score:38,project:"Engenho Paulista",budget:"R$ 310 mil",origin:"Portal imobiliário",next:"Retomar proposta enviada"},
-  {id:4,name:"Carlos Mendes",task:"Pediu tabela de preços",time:"Hoje, 18h",temp:"quente",score:85,project:"Capibaribe Prime",budget:"R$ 480 mil",origin:"WhatsApp",next:"Enviar tabela e agendar visita"},
-  {id:5,name:"Fernanda Lima",task:"Aguardando retorno",time:"Amanhã, 9h",temp:"morno",score:57,project:"Jaqueira Prime",budget:"R$ 390 mil",origin:"Instagram",next:"Perguntar sobre entrada"},
-  {id:6,name:"Rafael Costa",task:"Novo lead",time:"Amanhã, 10h",temp:"quente",score:78,project:"Engenho Paulista",budget:"R$ 350 mil",origin:"ImobiLeads",next:"Primeiro contato"},
-  {id:7,name:"Camila Duarte",task:"Visitou e gostou",time:"Amanhã, 14h",temp:"quente",score:88,project:"Capibaribe Prime",budget:"R$ 460 mil",origin:"Indicação",next:"Apresentar condições de fechamento"},
-  {id:8,name:"Thiago Alves",task:"Sem resposta há 5 dias",time:"Sex, 11h",temp:"frio",score:29,project:"Jaqueira Prime",budget:"R$ 300 mil",origin:"Portal imobiliário",next:"Reativar com novidade do empreendimento"}
+  {id:1,name:"Ana Carolina",phone:"(81) 90000-0001",task:"Simulação de financiamento",time:"Hoje, 15h",temp:"quente",score:92,project:"Capibaribe Prime",budget:"R$ 420 mil",origin:"Instagram",next:"Enviar simulação e confirmar visita"},
+  {id:2,name:"Bruno Rodrigues",phone:"(81) 90000-0002",task:"Visita ao imóvel",time:"Hoje, 16h",temp:"morno",score:64,project:"Jaqueira Prime",budget:"R$ 550 mil",origin:"Indicação",next:"Confirmar visita de hoje"},
+  {id:3,name:"Juliana Souza",phone:"(81) 90000-0003",task:"Proposta enviada",time:"Hoje, 17h",temp:"frio",score:38,project:"Engenho Paulista",budget:"R$ 310 mil",origin:"Portal imobiliário",next:"Retomar proposta enviada"},
+  {id:4,name:"Carlos Mendes",phone:"(81) 90000-0004",task:"Pediu tabela de preços",time:"Hoje, 18h",temp:"quente",score:85,project:"Capibaribe Prime",budget:"R$ 480 mil",origin:"WhatsApp",next:"Enviar tabela e agendar visita"},
+  {id:5,name:"Fernanda Lima",phone:"(81) 90000-0005",task:"Aguardando retorno",time:"Amanhã, 9h",temp:"morno",score:57,project:"Jaqueira Prime",budget:"R$ 390 mil",origin:"Instagram",next:"Perguntar sobre entrada"},
+  {id:6,name:"Rafael Costa",phone:"(81) 90000-0006",task:"Novo lead",time:"Amanhã, 10h",temp:"quente",score:78,project:"Engenho Paulista",budget:"R$ 350 mil",origin:"ImobiLeads",next:"Primeiro contato"},
+  {id:7,name:"Camila Duarte",phone:"(81) 90000-0007",task:"Visitou e gostou",time:"Amanhã, 14h",temp:"quente",score:88,project:"Capibaribe Prime",budget:"R$ 460 mil",origin:"Indicação",next:"Apresentar condições de fechamento"},
+  {id:8,name:"Thiago Alves",phone:"(81) 90000-0008",task:"Sem resposta há 5 dias",time:"Sex, 11h",temp:"frio",score:29,project:"Jaqueira Prime",budget:"R$ 300 mil",origin:"Portal imobiliário",next:"Reativar com novidade do empreendimento"}
 ];
 function defaultAdvanced(){
   return {project:"",origin:"",status:"",onlyPending:false,scoreMin:"",retornoQtd:"",retornoUnit:"dias",dateFrom:"",dateTo:""};
@@ -524,6 +529,16 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&
 var waIcon = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6a.6.6 0 0 0 0-.6c-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>';
 var clockIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
 
+/* ---------- WhatsApp: abre a conversa no número do lead com a mensagem do Copiloto ---------- */
+function phoneDigits(p){ return (p||"").replace(/\D/g,""); }
+function waLink(l, tone){
+  if(!l) return null;
+  var d = phoneDigits(l.phone);
+  if(!d) return null;
+  if(d.length <= 11) d = "55" + d; /* número digitado sem código do país */
+  return "https://wa.me/" + d + "?text=" + encodeURIComponent(messageFor(l, tone || "direto"));
+}
+
 function leadRow(l, withScore){
   var done = state.done[l.id];
   return '<div class="lead-row" role="button" tabindex="0" data-lead="'+l.id+'" aria-label="'+esc(l.name)+'">' +
@@ -535,7 +550,7 @@ function leadRow(l, withScore){
     '<span class="lead-meta"><span class="when">'+clockIcon+esc(l.time)+'</span>' +
     (done ? '<span class="done-tag">✓ Retorno feito</span>' : '<span class="pill '+l.temp+'">'+tempLabel[l.temp]+'</span>') +
     '</span>' +
-    '<button class="wa" data-wa="'+l.id+'" aria-label="Mensagem para '+esc(l.name)+'">'+waIcon+'</button></div>';
+    '<a class="wa" data-wa="'+l.id+'" aria-label="Mensagem para '+esc(l.name)+'"'+(waLink(l) ? ' href="'+waLink(l)+'" target="_blank" rel="noopener"' : ' href="#"')+'>'+waIcon+'</a></div>';
 }
 
 function renderPriority(){
@@ -661,6 +676,9 @@ function renderCopilot(){
   document.getElementById("sugTitle").textContent = l.name;
   document.getElementById("sugWhy").textContent = l.next + " · " + l.project + " · " + l.time + ".";
   document.getElementById("msgBox").textContent = messageFor(l, state.tone);
+  var waBtn = document.getElementById("waMsgBtn");
+  var waHref = waLink(l, state.tone);
+  if(waHref){ waBtn.href = waHref; } else { waBtn.removeAttribute("href"); }
   document.getElementById("sugList").innerHTML = leads.slice(0,5).map(function(s,i){
     return '<button class="sug" data-sug="'+i+'"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.6 6.6 1.9-6.6 1.9L12 19.5l-1.9-6.6L3.5 11l6.6-1.9z"/></svg></span>' +
       '<span><b>'+esc(s.name)+' · '+tempLabel[s.temp]+'</b><span>'+esc(s.next)+' — '+esc(s.time)+'</span></span></button>';
@@ -756,7 +774,7 @@ function openLead(id){
     '<div class="kv"><span>Origem</span><b>'+esc(l.origin)+'</b></div>' +
     '<div class="kv"><span>Score do Copiloto</span><b>'+l.score+'/100</b></div>' +
     '<div class="kv" style="border-bottom:0"><span>Próxima ação</span><b>'+esc(l.next)+'</b></div>' +
-    '<button class="btn-wa" data-copy-wa="'+l.id+'">'+waIcon+' Copiar mensagem do Copiloto</button>' +
+    '<a class="btn-wa" data-copy-wa="'+l.id+'"'+(waLink(l) ? ' href="'+waLink(l)+'" target="_blank" rel="noopener"' : ' href="#"')+'>'+waIcon+' Abrir no WhatsApp'+(l.phone ? ' · '+esc(l.phone) : '')+'</a>' +
     (done
       ? '<button class="btn-ghost" data-close>Retorno já registrado ✓</button>'
       : '<button class="btn-primary" data-done="'+l.id+'">Marcar retorno como feito</button>')
@@ -785,6 +803,7 @@ function openNewLead(){
     '<button class="x" data-close aria-label="Fechar">✕</button></div>' +
     '<form id="newLeadForm">' +
     '<div class="field"><label for="nlName">Nome</label><input id="nlName" required placeholder="Nome do lead" autocomplete="off"></div>' +
+    '<div class="field"><label for="nlPhone">WhatsApp (com DDD)</label><input id="nlPhone" type="tel" placeholder="(81) 99999-0000" autocomplete="off"></div>' +
     '<div class="field"><label for="nlProject">Empreendimento</label><select id="nlProject">' +
     '<option>Capibaribe Prime</option><option>Jaqueira Prime</option><option>Engenho Paulista</option></select></div>' +
     '<div class="field"><label for="nlTemp">Temperatura</label><select id="nlTemp">' +
@@ -796,7 +815,7 @@ function openNewLead(){
     var name = document.getElementById("nlName").value.trim();
     if(!name) return;
     var temp = document.getElementById("nlTemp").value;
-    leads.unshift({id:Date.now(),name:name,task:"Novo lead",time:"Hoje",temp:temp,
+    leads.unshift({id:Date.now(),name:name,phone:document.getElementById("nlPhone").value.trim(),task:"Novo lead",time:"Hoje",temp:temp,
       score:temp==="quente"?80:temp==="morno"?55:35,
       project:document.getElementById("nlProject").value,budget:"A definir",origin:"Cadastro manual",next:"Primeiro contato"});
     state.totalLeads++; state.retornos++;
@@ -938,13 +957,13 @@ document.addEventListener("click", function(e){
   var wa = e.target.closest("[data-wa]");
   if(wa){ e.stopPropagation();
     var l = leads.filter(function(x){return x.id==wa.dataset.wa})[0];
-    if(l) copyText(messageFor(l,"direto"), "Mensagem para "+l.name.split(" ")[0]+" copiada. Cole no WhatsApp.");
+    if(l && !waLink(l)){ e.preventDefault(); toast("Sem número de WhatsApp cadastrado para "+l.name.split(" ")[0]+"."); }
     return;
   }
   var copyWa = e.target.closest("[data-copy-wa]");
   if(copyWa){
     var l2 = leads.filter(function(x){return x.id==copyWa.dataset.copyWa})[0];
-    if(l2) copyText(messageFor(l2,"direto"), "Mensagem copiada. Cole no WhatsApp.");
+    if(l2 && !waLink(l2)){ e.preventDefault(); toast("Sem número de WhatsApp cadastrado para "+l2.name.split(" ")[0]+"."); }
     return;
   }
   var doneBtn = e.target.closest("[data-done]");
@@ -997,6 +1016,10 @@ document.querySelectorAll("#toneRow .chip").forEach(function(c){
 });
 document.getElementById("copyMsgBtn").addEventListener("click", function(){
   copyText(document.getElementById("msgBox").textContent, "Mensagem copiada. Cole no WhatsApp.");
+});
+document.getElementById("waMsgBtn").addEventListener("click", function(e){
+  var l = leads[state.sugIdx % leads.length];
+  if(!waLink(l, state.tone)){ e.preventDefault(); toast("Sem número de WhatsApp cadastrado para "+l.name.split(" ")[0]+"."); }
 });
 document.getElementById("nextSugBtn").addEventListener("click", function(){
   state.sugIdx = (state.sugIdx + 1) % leads.length;
