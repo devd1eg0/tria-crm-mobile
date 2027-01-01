@@ -1,4 +1,4 @@
-const CACHE = "tria-crm-mobile-v3";
+const CACHE = "tria-crm-mobile-v4";
 const ASSETS = [
   "./",
   "./index.html",
